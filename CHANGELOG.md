@@ -1,5 +1,12 @@
 # Changelog
 
+## Interface details (2026-12-22)
+
+- Turn the Install beta link into an "Install extension" button with a Beta badge, on desktop and mobile.
+- Beta guide: animated six-step installation walkthrough (pausable, static with reduced motion, full text without JavaScript).
+- Resume Builder: four distinct template previews. Footer: real About, LinkedIn and X links, Careers removed.
+- Sticky header, scroll reveals, tab and hover transitions, disabled when the visitor reduces motion.
+
 ## Account journey and beta navigation (2026-10-17)
 
 - Add Install beta to the existing desktop and mobile navigation, with the beta active state.

@@ -1,5 +1,5 @@
 ---
-import { BETA_GUIDE_URL } from "../lib/site";
+import { BETA_GUIDE_URL, LINKEDIN_URL, X_URL } from "../lib/site";
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -23,8 +23,7 @@ import { BETA_GUIDE_URL } from "../lib/site";
       <div>
         <div class="footer-col-title">Company</div>
         <div class="footer-links">
-          <a href="#">About</a>
-          <a href="#">Careers</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">About</a>
           <a href="mailto:bachirdiaw56100@gmail.com">Contact</a>
         </div>
       </div>
@@ -38,8 +37,8 @@ import { BETA_GUIDE_URL } from "../lib/site";
       <div>
         <div class="footer-col-title">Follow</div>
         <div class="footer-links">
-          <a href="#">LinkedIn</a>
-          <a href="#">X</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
         </div>
       </div>
     </div>

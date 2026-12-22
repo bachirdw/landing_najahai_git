@@ -63,6 +63,7 @@ img { display: block; max-width: 100%; }
 /* — tag / pill labels — */
 .tag-success { font-size: 12px; font-weight: 700; color: var(--color-success); background: var(--color-success-bg); padding: 5px 12px; border-radius: var(--radius-full); }
 .tag-outline { font-size: 12px; color: var(--color-text-muted); border: 1px solid var(--color-border-strong); padding: 5px 12px; border-radius: var(--radius-full); }
+.tag-beta { font-size: 11px; font-weight: 700; color: var(--color-success); background: var(--color-success-bg); padding: 2px 8px; border-radius: var(--radius-full); }
 /* état « en cours » du mockup d'auto-remplissage — ne doit jamais se couper en deux lignes */
 .tag-autofill { font-size: 11.5px; color: var(--color-success); border: 1px solid var(--color-success-border); background: var(--color-success-bg); padding: 4px 10px; border-radius: var(--radius-full); white-space: nowrap; }
 
@@ -91,11 +92,12 @@ img { display: block; max-width: 100%; }
 .grid-row { display: grid; grid-template-columns: 2fr 2fr 1fr auto auto; gap: 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border); }
 .grid-head { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-subtle); }
 /* — site header / navigation — */
-.site-header { border-bottom: 1px solid var(--color-border); background: #fff; }
+.site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--color-border); background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); }
 .nav-bar { display: flex; align-items: center; gap: 36px; padding: 18px 24px; }
 .nav-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
 .nav-links { display: flex; gap: 28px; margin-right: auto; }
 .nav-link { font-size: 14.5px; color: #333; }
+.nav-ext { margin-right: -22px; } /* resserre l'écart avec « Dashboard » */
 .nav-link.is-active { color: var(--color-text); font-weight: 600; }
 /* Barre mobile : masquée tant que la navigation complète tient dans la largeur. */
 .nav-login, .nav-toggle, .nav-menu { display: none; }
@@ -197,7 +199,7 @@ img { display: block; max-width: 100%; }
 .page-hero-inner--center { text-align: center; }
 .page-hero-split { padding-bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .page-hero-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 14px; }
-.page-hero-title { font-size: clamp(30px, 4.4vw, 42px); letter-spacing: -0.02em; margin: 0 0 14px; }
+.page-hero-title { text-wrap: balance; font-size: clamp(30px, 4.4vw, 42px); letter-spacing: -0.02em; margin: 0 0 14px; }
 .page-hero-title--left { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12; margin-bottom: 16px; }
 .page-hero-body { font-size: 15.5px; color: var(--color-text-muted); max-width: 56ch; margin: 0 auto; }
 .page-hero-body--left { line-height: 1.65; max-width: none; margin: 0 0 24px; }
@@ -242,9 +244,6 @@ img { display: block; max-width: 100%; }
 .templates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .template-card { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px; }
 .template-preview { height: 180px; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; padding: 14px; }
-.template-line { height: 5px; border-radius: 3px; background: var(--color-track); }
-.template-line--name { height: 6px; width: 60%; background: var(--color-text); }
-.template-line--role { width: 40%; background: #ddd; margin-bottom: 8px; }
 .template-name { font-weight: 700; font-size: 14px; }
 
 /* — closing call to action — */
@@ -274,12 +273,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 720px) {
   .wrap { padding: 0 20px; }
 
-  /* header : compact et collant, comme les écrans du prototype */
-  .site-header {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(255, 255, 255, .94);
-    backdrop-filter: blur(10px);
-  }
+  /* header : compact, comme les écrans du prototype */
   .nav-bar {
     gap: 10px;
     padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
@@ -442,10 +436,7 @@ img { display: block; max-width: 100%; }
   .templates-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .template-card { padding: 12px; }
   .template-preview { height: 118px; padding: 12px; gap: 5px; margin-bottom: 10px; }
-  .template-line { height: 4px; }
-  .template-line--name { height: 5px; }
-  .template-line--role { margin-bottom: 6px; }
-  .template-name { font-size: 12.5px; }
+        .template-name { font-size: 12.5px; }
 
   .closing-cta { padding: 32px 20px; }
   .closing-cta-title { font-size: 20px; line-height: 1.25; margin-bottom: 16px; }
@@ -485,4 +476,46 @@ img { display: block; max-width: 100%; }
   .cell-url a { display: block; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cell-actions { display: flex; gap: 8px; grid-area: docs; }
   .tag { font-size: 11px; padding: 4px 10px; border-color: var(--color-border-strong); color: var(--color-text-muted); }
+}
+
+/* ======================================================================
+   MOUVEMENT — discret, et coupé quand l'utilisateur a réduit les animations.
+   L'apparition au défilement suit la position de la section (animation-timeline) :
+   un navigateur qui ne la connaît pas affiche simplement la page sans effet.
+   ====================================================================== */
+#pipeline { scroll-margin-top: 72px; }
+.btn-primary, .btn-ghost { transition: background-color .2s, border-color .2s, transform .2s; }
+.btn-primary:active, .btn-ghost:active { transform: scale(.97); }
+.btn-ghost:hover { border-color: #bbb; }
+.nav-link, .footer-links a { transition: color .2s; }
+.testimonial, .template-card, .plan { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.grid-row[data-search] { transition: background-color .2s; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+
+  .testimonial:hover, .template-card:hover, .plans > .plan:hover { transform: translateY(-3px); border-color: #d4d4d4; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .22); }
+  .plans > .plan.featured:hover { border-color: var(--color-text); }
+  .grid-row[data-search]:hover { background: #fafafa; }
+
+  .tab-panel { animation: appear .35s ease both; }
+  .hero-steps > * { animation: appear .5s ease both; }
+  .hero-steps > :nth-child(1) { animation-delay: .3s; }
+  .hero-steps > :nth-child(2) { animation-delay: .7s; }
+  .hero-steps > :nth-child(3) { animation-delay: 1.1s; }
+  .hero-steps > :nth-child(4) { animation-delay: 1.5s; }
+
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .tabs-section, .feature, .testimonials, .legal-teaser, .templates-grid, .closing-cta, .faq-section, .mock-list > .plan:not(:first-child) {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
 }

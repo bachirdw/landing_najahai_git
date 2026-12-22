@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import FooterSimple from "../components/FooterSimple.astro";
+import TemplatePreview from "../components/TemplatePreview.astro";
 import { APP_URL } from "../lib/site";
 
 const templates = ["Classic", "Accent", "Minimal", "Two-Column"];
@@ -50,13 +51,7 @@ const templates = ["Classic", "Accent", "Minimal", "Two-Column"];
     <div class="templates-grid">
       {templates.map((name) => (
         <div class="template-card">
-          <div class="template-preview">
-            <div class="template-line template-line--name"></div>
-            <div class="template-line template-line--role"></div>
-            <div class="template-line"></div>
-            <div class="template-line" style="width:80%"></div>
-            <div class="template-line" style="width:90%"></div>
-          </div>
+          <TemplatePreview name={name} />
           <div class="template-name">{name}</div>
         </div>
       ))}

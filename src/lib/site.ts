@@ -13,4 +13,6 @@ if (archive.origin !== APP_URL || archive.username || archive.password || archiv
 }
 export const BETA_ZIP_URL = archive.href;
 export const SUPPORT_EMAIL = "bachirdiaw56100@gmail.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/bachir-diaw-904a86271/";
+export const X_URL = "https://x.com/why_notcompany";
 export const OPERATOR_NAME = "Bachir Diaw";

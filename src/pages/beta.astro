@@ -2,8 +2,16 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import FooterSimple from "../components/FooterSimple.astro";
+import InstallGuide from "../components/InstallGuide.astro";
 import { APP_URL, BETA_ZIP_URL } from "../lib/site";
-const steps = ["Download and extract the ZIP into a permanent folder such as Documents/Najah AI Beta. Do not load the ZIP itself.", "Open chrome://extensions in Chrome and turn on Developer mode.", "Choose Load unpacked and select the extracted folder containing manifest.json.", "Pin Najah AI — Autopilot BETA from the extensions menu. Keep only one Najah AI extension enabled.", "Create or sign in to your personal Najah AI account. Private invitations need activation; when commercial access is offered, subscribe on the website and check your profile. Installing the ZIP does not enable an account or start a subscription.", "Upload your resume, complete your profile and review your generated documents. Keep the signed-in Najah AI website tab open, then open the extension; it connects automatically."];
+const steps = [
+  { title: "Download and extract the ZIP", body: "Download and extract the ZIP into a permanent folder such as Documents/Najah AI Beta. Do not load the ZIP itself." },
+  { title: "Turn on Developer mode", body: "Open chrome://extensions in Chrome and turn on Developer mode." },
+  { title: "Load the extracted folder", body: "Choose Load unpacked and select the extracted folder containing manifest.json." },
+  { title: "Pin Najah AI", body: "Pin Najah AI — Autopilot BETA from the extensions menu. Keep only one Najah AI extension enabled." },
+  { title: "Sign in to your account", body: "Create or sign in to your personal Najah AI account. Private invitations need activation; when commercial access is offered, subscribe on the website and check your profile. Installing the ZIP does not enable an account or start a subscription." },
+  { title: "Upload your resume and connect", body: "Upload your resume, complete your profile and review your generated documents. Keep the signed-in Najah AI website tab open, then open the extension; it connects automatically." },
+];
 const permissions = [
   ["Debugger", "Lets the agent inspect and control the application tab, type answers and attach documents. Chrome shows a debugging banner while it is attached."],
   ["Tabs and navigation", "Finds the signed-in Najah AI tab and follows application tabs opened by job platforms."],
@@ -20,7 +28,7 @@ const permissions = [
     <div class="wrap hero-inner">
       <div class="hero-kicker">Desktop Chrome · Personal account · Manual ZIP installation</div>
     <h1 class="hero-title">Install Najah AI Beta</h1>
-    <p class="hero-body">Access is checked on your account: an invitation for the private beta, or a paid subscription when commercial access is enabled. A checkout marked TEST uses a fictitious card only.</p>
+    <p class="hero-body">Access is checked on your account: an invitation for the private beta, or a paid subscription when commercial access is enabled.</p>
     <p class="hero-body">No Python, Docker or AI API key is needed. This beta is distributed manually, not through the Chrome Web Store.</p>
     <div class="hero-actions">
       <a href={BETA_ZIP_URL} class="btn-primary">Download the beta ZIP</a>
@@ -30,7 +38,7 @@ const permissions = [
   </section>
   <section class="wrap templates-section">
     <div class="mock-list">
-    <section class="plan"><h2 class="plan-name">Install and connect</h2><ol class="plan-features">{steps.map((step, index) => <li>{index + 1}. {step}</li>)}</ol>
+    <section class="plan"><h2 class="plan-name">Install and connect</h2><InstallGuide steps={steps} />
     <p><a href={APP_URL}>Open Najah AI and sign in</a>. Your profile, subscription and budget are managed in the application. Sharing the ZIP does not grant account access.</p></section>
     <section class="plan"><h2 class="plan-name">Your first application</h2>
     <p>The agent can submit real applications. Review your documents and stay at your computer. Pause or Stop to take over. Complete login, CAPTCHA and personal questions yourself, then Resume. Keep the application tab open and do not dismiss Chrome’s debugging banner.</p></section>

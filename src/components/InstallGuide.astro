@@ -1,0 +1,210 @@
+---
+// Guide d'installation animé : une fenêtre de navigateur dessinée en HTML/CSS joue les six
+// étapes, synchronisée avec la liste. Les scènes sont montrées ou masquées par data-if, les
+// textes et les couleurs qui changent passent par data-text et des variables CSS.
+// Sans JavaScript, la liste complète reste lisible.
+interface Props { steps: { title: string; body: string }[] }
+const { steps } = Astro.props;
+---
+<div class="guide" data-guide>
+  <ol class="guide-list">
+    {steps.map((step, i) => (
+      <li>
+        <button type="button" class="guide-step" data-step={i}><span class="guide-num">{i + 1}</span>{step.title}</button>
+        <p class="guide-body">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="guide-stage">
+    <div class="guide-screen" aria-hidden="true">
+      <div class="g">
+        <div class="g-bar">
+          <i></i><i></i><i></i><span class="g-url" data-text="url">najahai.com.au/beta</span>
+          <span class="g-ico" data-if="pinned" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M6 2h12M6 22h12M6 2c0 5 4 6 6 8-2 2-6 3-6 8M18 2c0 5-4 6-6 8 2 2 6 3 6 8"/></svg></span>
+          <span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linejoin="round"><path d="M9 5a2.5 2.5 0 0 1 5 0v1h4a1 1 0 0 1 1 1v4h-1a2.5 2.5 0 0 0 0 5h1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4h1a2.5 2.5 0 0 0 0-5H4V7a1 1 0 0 1 1-1h4z"/></svg></span>
+        </div>
+
+        <!-- 1. Téléchargement -->
+        <div data-if="s0">
+          <div class="g-at g-title" style="left:10%;top:25%;width:80%">Install Najah AI Beta</div>
+          <div class="g-at g-pill" style="left:27%;top:43%;width:46%;height:8cqw">Download the beta ZIP</div>
+          <div class="g-at g-chip" data-if="zip" hidden style="left:27%;top:68%;width:46%"><svg class="g-file" viewBox="0 0 20 24"><path d="M3 2h9l5 5v15H3z M12 2v5h5"/></svg>najah-ai-beta.zip</div>
+          <div class="g-at g-chip" data-if="folder" hidden style="left:27%;top:68%;width:46%"><svg class="g-folder" viewBox="0 0 24 20"><path d="M2 4a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>Najah AI Beta</div>
+        </div>
+
+        <!-- 2 à 4. Page des extensions -->
+        <div data-if="extPage" hidden>
+          <div class="g-at g-h" style="left:6%;top:22%">Extensions</div>
+          <div class="g-at g-dev">Developer mode<span class="g-switch"><i></i></span></div>
+          <div class="g-at g-pill g-pill--ghost" data-if="devOn" hidden style="left:6%;top:38%;width:34%;height:7cqw">Load unpacked</div>
+          <div class="g-at g-chip g-chip--left" data-if="hasCard" hidden style="left:6%;top:58%;width:60%"><span class="g-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M6 2h12M6 22h12M6 2c0 5 4 6 6 8-2 2-6 3-6 8M18 2c0 5-4 6-6 8 2 2 6 3 6 8"/></svg></span>Najah AI — Autopilot BETA</div>
+        </div>
+        <div data-if="dialog" hidden>
+          <div class="g-dim"></div>
+          <div class="g-at g-dialog">
+            <div class="g-dialog-head">Documents</div>
+            <div class="g-dialog-row"><svg class="g-folder" viewBox="0 0 24 20"><path d="M2 4a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>Najah AI Beta</div>
+            <div class="g-pill g-dialog-ok">Select</div>
+          </div>
+        </div>
+        <div class="g-at g-pop" data-if="extMenu" hidden style="width:58%">
+          <strong>Extensions</strong>
+          <div class="g-pop-row"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M6 2h12M6 22h12M6 2c0 5 4 6 6 8-2 2-6 3-6 8M18 2c0 5-4 6-6 8 2 2 6 3 6 8"/></svg></span><span style="flex:1">Najah AI</span><svg class="g-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg></div>
+        </div>
+
+        <!-- 5. Connexion -->
+        <div data-if="s4" hidden>
+          <div class="g-at g-sign"><div class="g-h" data-text="signTitle"></div><div class="g-muted" data-text="signSub"></div></div>
+          <div class="g-at g-pill g-signbtn" data-text="signBtn"></div>
+        </div>
+
+        <!-- 6. CV et connexion de l'extension -->
+        <div data-if="s5" hidden>
+          <div class="g-at g-h" style="left:6%;top:24%">Your resume</div>
+          <div class="g-at g-drop" data-text="dropText"></div>
+          <div class="g-at g-chip g-chip--left" data-if="cv" hidden style="left:10%;top:51%;width:34%"><svg class="g-file" viewBox="0 0 20 24"><path d="M3 2h9l5 5v15H3z M12 2v5h5"/></svg>resume.pdf</div>
+          <div class="g-at g-pop" data-if="panel" hidden style="width:46%"><strong>Najah Autopilot</strong><div class="g-ok">✓ Connected</div></div>
+        </div>
+
+        <div class="g-cursor"><span></span><svg viewBox="0 0 24 24"><path d="M2 2l7 19 3-8 8-3z"/></svg></div>
+      </div>
+    </div>
+    <div class="guide-controls">
+      <button type="button" class="guide-toggle" data-toggle>Pause</button>
+      <span class="guide-progress"><i></i></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .guide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+  .guide-list { list-style: none; margin: 0; padding: 0; }
+  .guide-list li { border-top: 1px solid var(--color-border); }
+  .guide-step { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 10px 0; border: none; background: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; color: #666; }
+  .guide-num { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: #f0f0f0; color: #555; }
+  .guide-step[aria-current] { color: var(--color-text); }
+  .guide-step[aria-current] .guide-num { background: var(--color-text); color: #fff; }
+  .guide-body { margin: 0 0 14px 34px; font-size: 14px; line-height: 1.6; color: var(--color-text-muted); }
+  .guide[data-ready] .guide-body { display: none; }
+  .guide[data-ready] .guide-step[aria-current] + .guide-body { display: block; }
+  .guide-stage { min-width: 0; }
+  .guide-controls { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .guide-toggle { min-height: 44px; padding: 0 20px; border: 1px solid #ddd; border-radius: var(--radius-full); background: #fff; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--color-text); }
+  .guide-progress { flex: 1; height: 3px; border-radius: 3px; background: var(--color-border); overflow: hidden; }
+  .guide-progress i { display: block; height: 100%; background: var(--color-text); width: var(--g-pct, 0%); }
+
+  /* Toutes les tailles de la scène suivent la largeur de l'écran dessiné (cqw). */
+  .guide-screen { container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-window); }
+  .g { position: relative; width: 100%; height: 100%; font-size: 2.9cqw; line-height: 1.35; }
+  .g [hidden] { display: none; }
+  .g-at { position: absolute; }
+  .g-bar { position: absolute; inset: 0 0 auto; height: 15%; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 1.2cqw; padding: 0 3cqw; }
+  .g-bar > i { width: 1.7cqw; height: 1.7cqw; border-radius: 50%; background: #e2e2e2; }
+  .g-url { flex: 1; margin: 0 1.4cqw; background: #f5f5f5; border-radius: 1.2cqw; height: 5.6cqw; display: flex; align-items: center; padding: 0 2cqw; font-family: ui-monospace, monospace; font-size: 2.7cqw; color: #444; }
+  .g-ico { width: 4.6cqw; height: 4.6cqw; flex: none; }
+  .g-ico svg, .g-logo svg { display: block; width: 100%; height: 100%; }
+  .g-title { text-align: center; font-weight: 800; font-size: 5.2cqw; letter-spacing: -.02em; }
+  .g-h { font-weight: 800; font-size: 4cqw; }
+  .g-muted { color: #666; margin-top: 1.4cqw; }
+  .g-pill { display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 10cqw; font-weight: 600; background: var(--color-text); color: #fff; }
+  .g-pill--ghost { background: #fff; color: var(--color-text); border: 1px solid var(--color-text); }
+  .g-chip { display: flex; align-items: center; justify-content: center; gap: 2cqw; background: #fff; border: 1px solid #ddd; border-radius: 2cqw; padding: 1.8cqw 2.6cqw; font-weight: 600; box-shadow: 0 1.5cqw 4cqw -2cqw rgba(0, 0, 0, .25); }
+  .g-chip--left { justify-content: flex-start; }
+  .g-file { width: 4cqw; height: 4.8cqw; flex: none; fill: #fff; stroke: #888; stroke-width: 1.6; stroke-linejoin: round; }
+  .g-folder { width: 5cqw; height: 4.2cqw; flex: none; fill: #ffdca8; stroke: #c98a2b; stroke-width: 1.4; stroke-linejoin: round; }
+  .g-logo { width: 6cqw; height: 6cqw; flex: none; background: #f3f3f3; border-radius: 1.4cqw; padding: 1.1cqw; }
+  .g-dev { right: 6%; top: 23%; display: flex; align-items: center; gap: 2cqw; }
+  .g-switch { width: 7.4cqw; height: 4.2cqw; border-radius: 3cqw; position: relative; transition: background .25s; background: var(--g-switch, #ccc); }
+  .g-switch i { position: absolute; top: .6cqw; left: var(--g-switch-x, .6cqw); width: 3cqw; height: 3cqw; border-radius: 50%; background: #fff; transition: left .25s; }
+  .g-dim { position: absolute; inset: 15% 0 0; background: rgba(0, 0, 0, .22); }
+  .g-dialog { left: 18%; top: 28%; width: 64%; height: 62%; background: #fff; border-radius: 2.4cqw; box-shadow: 0 3cqw 8cqw -2cqw rgba(0, 0, 0, .4); }
+  .g-dialog-head { padding: 2.4cqw 3cqw; font-weight: 700; border-bottom: 1px solid var(--color-border); }
+  .g-dialog-row { display: flex; align-items: center; gap: 2cqw; margin: 2cqw; padding: 1.6cqw 2cqw; border-radius: 1.4cqw; font-weight: 600; background: var(--g-row, transparent); }
+  .g-dialog-ok { position: absolute; right: 3cqw; bottom: 2.6cqw; padding: 1.5cqw 4cqw; }
+  .g-pop { right: 4%; top: 17%; background: #fff; border: 1px solid #ddd; border-radius: 2cqw; box-shadow: 0 3cqw 8cqw -2cqw rgba(0, 0, 0, .35); padding: 2.4cqw 3cqw; }
+  .g-pop-row { display: flex; align-items: center; gap: 2cqw; margin-top: 2.4cqw; }
+  .g-pin { width: 4cqw; height: 4cqw; fill: var(--g-pin, none); stroke: #111; stroke-width: 1.8; stroke-linejoin: round; }
+  .g-ok { margin-top: 1.6cqw; color: var(--color-success); font-weight: 600; }
+  .g-sign { left: 26%; top: 26%; width: 48%; height: 58%; border: 1px solid var(--color-border-strong); border-radius: 2.4cqw; padding: 4cqw; text-align: center; }
+  .g-signbtn { left: 32%; top: 63%; width: 36%; height: 7.4cqw; transition: background .25s; background: var(--g-sign, #111); }
+  .g-drop { left: 6%; top: 38%; width: 42%; height: 40%; border: 1.5px dashed #ccc; border-radius: 2.4cqw; display: grid; place-items: center; color: #666; }
+  .g-cursor { position: absolute; left: var(--g-x, 70%); top: var(--g-y, 85%); width: 4.6cqw; height: 4.6cqw; transition: left .7s cubic-bezier(.4, 0, .2, 1), top .7s cubic-bezier(.4, 0, .2, 1); }
+  .g-cursor span { position: absolute; left: -2.4cqw; top: -2.4cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: rgba(17, 17, 17, .18); opacity: var(--g-ring, 0); }
+  .g-cursor svg { position: absolute; inset: 0; fill: #111; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+
+  @media (max-width: 720px) {
+    .guide { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .guide-stage { order: -1; }
+    .guide-body { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .g * { transition: none !important; } }
+</style>
+
+<script>
+  const LENGTH = 52; // durée d'une étape, en ticks de 100 ms
+  // Par étape : [tick, x %, y %] pour le curseur, puis les ticks des clics.
+  const MOVES = [
+    [[0, 70, 85], [5, 52, 49], [42, 52, 76]],
+    [[0, 70, 85], [25, 90, 27]],
+    [[0, 70, 60], [4, 24, 44], [17, 40, 53], [29, 72, 82], [42, 60, 70]],
+    [[0, 60, 70], [4, 93, 8], [17, 90, 36]],
+    [[0, 75, 85], [10, 52, 67]],
+    [[0, 60, 85], [6, 28, 60], [22, 88, 8]],
+  ];
+  const CLICKS = [[14], [33], [12, 25, 37], [12, 27], [20], [31]];
+  const EXTENSIONS_URL = "chrome://extensions";
+
+  document.querySelectorAll<HTMLElement>("[data-guide]").forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let step = 0;
+    let tick = 0;
+    let playing = true;
+
+    const render = () => {
+      const move = MOVES[step].filter((m) => m[0] <= tick).pop() ?? MOVES[step][0];
+      const devOn = step > 1 || (step === 1 && tick > 34);
+      const pinned = step > 3 || (step === 3 && tick > 28);
+      const signed = tick > 23;
+      const cv = step === 5 && tick > 14;
+      const shown: Record<string, boolean> = {
+        s0: step === 0, zip: tick > 16 && tick <= 32, folder: tick > 32,
+        extPage: (step === 1 && tick > 22) || step === 2 || step === 3,
+        devOn, dialog: step === 2 && tick > 14 && tick <= 39,
+        hasCard: (step === 2 && tick > 39) || step === 3,
+        extMenu: step === 3 && tick > 14, pinned, s4: step === 4, s5: step === 5, cv, panel: step === 5 && tick > 33,
+      };
+      const texts: Record<string, string> = {
+        url: step === 0 ? "najahai.com.au/beta" : step === 1 ? EXTENSIONS_URL.slice(0, Math.max(0, tick - 2)) : step < 4 ? EXTENSIONS_URL : "app.najahai.com.au",
+        signTitle: signed ? "Welcome back" : "Najah AI", signSub: signed ? "You are signed in" : "Your personal account",
+        signBtn: signed ? "✓ Signed in" : "Sign in", dropText: cv ? "" : "Drop your file here",
+      };
+      const vars: Record<string, string> = {
+        x: `${move[1]}%`, y: `${move[2]}%`, ring: CLICKS[step].some((c) => tick >= c && tick < c + 4) ? "1" : "0",
+        switch: devOn ? "#1f7a4d" : "#ccc", "switch-x": devOn ? "3.8cqw" : ".6cqw", row: tick > 25 ? "#e8f7ee" : "transparent",
+        pin: pinned ? "#111" : "none", sign: signed ? "#1f7a4d" : "#111", pct: `${((step * LENGTH + tick) / (6 * LENGTH)) * 100}%`,
+      };
+      root.querySelectorAll<HTMLElement>("[data-if]").forEach((el) => { el.hidden = !shown[el.dataset.if!]; });
+      root.querySelectorAll<HTMLElement>("[data-text]").forEach((el) => { el.textContent = texts[el.dataset.text!]; });
+      Object.entries(vars).forEach(([name, value]) => root.style.setProperty(`--g-${name}`, value));
+      buttons.forEach((b, i) => (i === step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+      toggle.textContent = playing ? "Pause" : "Play";
+    };
+
+    const applyMotion = () => { if (reduced.matches) { playing = false; tick = LENGTH; } render(); };
+    buttons.forEach((b, i) => b.addEventListener("click", () => { step = i; tick = reduced.matches ? LENGTH : 0; render(); }));
+    toggle.addEventListener("click", () => { playing = !playing; if (playing && tick >= LENGTH) tick = 0; render(); });
+    reduced.addEventListener("change", applyMotion);
+    window.setInterval(() => {
+      if (!playing || document.hidden) return;
+      if (tick < LENGTH) tick += 1;
+      else { tick = 0; step = (step + 1) % MOVES.length; }
+      render();
+    }, 100);
+
+    root.dataset.ready = "";
+    applyMotion();
+  });
+</script>
